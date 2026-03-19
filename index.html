@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GNANAVEL| Portfolio</title>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+<style>
+html{scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+
+body{
+  min-height:100vh;
+  color:white;
+  background:
+    radial-gradient(circle at 20% 20%, #2563eb33, transparent 40%),
+    radial-gradient(circle at 80% 30%, #facc1533, transparent 40%),
+    linear-gradient(120deg, #020617, #0f172a);
+  transition:0.4s;
+}
+
+body.light{
+  background:#ffffff;
+  color:#111;
+}
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 60px;
+  background:rgba(15,23,42,0.85);
+  backdrop-filter:blur(12px);
+  z-index:1000;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+
+nav ul li a{
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.toggle-btn{
+  cursor:pointer;
+  font-size:20px;
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:120px 60px 60px;
+}
+
+.hero-text h1{
+  font-size:56px;
+}
+
+.hero-text span{
+  background:linear-gradient(90deg,#facc15,#f97316);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero-text h2{
+  margin-top:10px;
+  color:#38bdf8;
+}
+
+.btn{
+  margin-top:22px;
+  padding:12px 30px;
+  border-radius:30px;
+  background:linear-gradient(90deg,#38bdf8,#2563eb);
+  color:white;
+  font-weight:600;
+  text-decoration:none;
+  display:inline-block;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 15px 30px rgba(56,189,248,0.5);
+}
+
+.hero-img{
+  background:radial-gradient(circle,#facc15,#f59e0b);
+  padding:30px;
+  border-radius:50%;
+  box-shadow:0 0 50px rgba(250,204,21,0.7);
+}
+
+.hero-img img{
+  width:260px;
+  border-radius:50%;
+}
+
+section{
+  padding:90px 60px;
+}
+
+.section-title{
+  text-align:center;
+  font-size:34px;
+  margin-bottom:40px;
+}
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(14px);
+  border-radius:18px;
+  padding:25px;
+  width:260px;
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-12px) scale(1.05);
+  box-shadow:0 25px 45px rgba(0,0,0,0.5);
+}
+
+.skills-container,
+.projects{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+/* ================= PROJECT CARD ================= */
+.project-title{
+  font-size:18px;
+  margin-bottom:8px;
+  color:#38bdf8;
+}
+
+.project-desc{
+  font-size:14px;
+  opacity:0.85;
+  margin-bottom:12px;
+}
+
+.project-tags span{
+  font-size:12px;
+  padding:4px 10px;
+  border-radius:12px;
+  background:#2563eb;
+  margin-right:5px;
+}
+
+/* ================= CONTACT ================= */
+form{
+  display:flex;
+  flex-direction:column;
+  max-width:420px;
+  margin:auto;
+  gap:15px;
+}
+
+input,textarea{
+  padding:12px;
+  border-radius:8px;
+  border:none;
+}
+
+button{
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#2563eb;
+  color:white;
+  font-weight:600;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:20px;
+  opacity:0.7;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  .hero{flex-direction:column;text-align:center}
+  nav{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <h2>Gnanavel</h2>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="toggle-btn" onclick="toggleMode()">
+    <i class="fas fa-adjust"></i>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Hi, I'm <span>Gnanavel</span></h1>
+    <h2><span id="typing"></span></h2>
+
+    <a href="Gnanavel_L_Resume.pdf" download class="btn">
+      <i class="fas fa-download"></i> Download Resume
+    </a>
+  </div>
+
+  <div class="hero-img">
+    <img src="VELU.PIC.jpeg" alt="profile">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <p style="text-align:center;max-width:650px;margin:auto">
+    I am a passionate Web Developer with strong interest in building modern,
+    responsive and user-friendly websites using HTML, CSS, JavaScript and SQL.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-container">
+    <div class="card">HTML</div>
+    <div class="card">CSS</div>
+    <div class="card">JavaScript</div>
+    <div class="card">SQL</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+
+  <div class="projects">
+
+    <div class="card">
+      <div class="project-title">Zomato Database System</div>
+      <div class="project-desc">
+        Designed relational database with queries using MySQL.
+      </div>
+      <div class="project-tags">
+        <span>SQL</span><span>DBMS</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="project-title">Weather Forecast App</div>
+      <div class="project-desc">
+        Real-time weather data using API and JavaScript.
+      </div>
+      <div class="project-tags">
+        <span>HTML</span><span>JS</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="project-title">Personal Portfolio</div>
+      <div class="project-desc">
+        Modern responsive portfolio with animations.
+      </div>
+      <div class="project-tags">
+        <span>CSS</span><span>UI</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <form action="https://formsubmit.co/your-email@gmail.com" method="POST">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="4" placeholder="Your Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Gnanavel | Portfolio
+</footer>
+
+<script>
+new Typed("#typing",{
+  strings:["Web Developer","Frontend Designer","SQL Learner"],
+  typeSpeed:80,
+  backSpeed:50,
+  loop:true
+});
+
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
